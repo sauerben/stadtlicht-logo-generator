@@ -1,11 +1,12 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-- `src/`: React app source (components, utils, logos).
+- `src/`: React + TypeScript source (components, utils, logos).
   - `src/logos/`: selectable SVG logo components.
   - `src/utils/`: color and export helpers.
 - `index.html`: Vite entry; minimal HTML shell.
 - `package.json` + `vite.config.js`: tooling and scripts.
+ - `tsconfig.json`: TypeScript configuration.
 
 ## Build, Test, and Development Commands
 - `npm run dev`: start Vite dev server with HMR.
@@ -13,14 +14,14 @@
 - `npm run preview`: serve the built app locally.
 
 ## Coding Style & Naming Conventions
-- React with function components and hooks.
-- File names: `PascalCase.jsx` for components, `kebab-case.js` for utilities.
+- React with function components and hooks; TypeScript for all code.
+- File names: `PascalCase.tsx` for components, `kebab-case.ts` for utilities.
 - Indentation: 2 spaces; line length ≤ 100 chars.
 - Formatting/linting: Prefer Prettier + ESLint (run locally before commits). Avoid committing unformatted code.
 
 ## Testing Guidelines
 - Framework: Vitest + React Testing Library (if added).
-- Test files live next to sources as `Component.test.jsx` or under `src/__tests__/`.
+- Test files live next to sources as `Component.test.tsx` or under `src/__tests__/`.
 - Aim for key logic coverage (palette generation, export). Snapshot tests are acceptable for SVG output.
 - Run with `vitest` (configure when tests are introduced).
 
@@ -35,5 +36,5 @@
 
 ## Architecture Overview
 - Palette = 4 logo colors + 1 text color; text is the darkest by rule.
-- Logos are pure React SVG components receiving `colors` and `text` props.
-- PNG export serializes the SVG, renders to `<canvas>`, then downloads a PNG client-side.
+- Logos are pure React SVG components receiving `colors` and `text` props; transparent background.
+- PNG export serializes the SVG, renders to `<canvas>`, then downloads a transparent PNG client-side.

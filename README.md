@@ -1,6 +1,6 @@
-## Color Logo Maker
+## Color Logo Maker (TypeScript)
 
-Client-only React app to pick from sample SVG logos, generate/adjust harmonious color palettes (4 logo colors + 1 text color), and download as PNG.
+Client-only React + TypeScript app to pick from sample SVG logos, generate/adjust harmonious color palettes (4 logo colors + 1 text color), and download a transparent PNG.
 
 ### Quick start
 
@@ -11,10 +11,11 @@ Client-only React app to pick from sample SVG logos, generate/adjust harmonious 
 
 ### Features
 
-- Three selectable SVG logos (Rings, Grid, Waves)
-- Palette generator (spacebar to shuffle), per-color H/S/L sliders, lock colors
+- Three selectable SVG logos (Rings, Grid, Waves) with preview grid
+- Palette generator (spacebar to shuffle), color pickers + hex input
+- Preset palettes with German names (z. B. „Waldgrün“, „Sonnenaufgang“, „Pink-Funk“)
 - Ensures text color remains the darkest
-- One-click export to PNG (client-side)
+- One-click export to transparent PNG (client-side)
 
 # Description
 
