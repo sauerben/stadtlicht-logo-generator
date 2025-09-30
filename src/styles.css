@@ -65,12 +65,14 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .slider { accent-color: var(--accent); width: 100%; }
 
-.palette-row { display: grid; grid-template-columns: 28px 1fr auto 28px; align-items: center; gap: 10px; }
+.palette-row { display: grid; grid-template-columns: 28px 1fr; align-items: center; gap: 10px; }
 .palette-row input[type="text"] { width: 96px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 12px; padding: 6px 8px; }
 .lock { display: none; }
 
 .preview-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: grid; place-items: center; }
 .canvas-wrap { background: #fff; border-radius: 8px; padding: 12px; }
+/* transparent preview canvas */
+.canvas-wrap { background: transparent; }
 
 .footer { display:flex; gap: 8px; }
 
@@ -79,15 +81,21 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 }
 
 /* Logo chooser grid */
-.logo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.logo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
 .logo-tile { display: block; width: 100%; background: transparent; color: inherit; border: 1px solid var(--border); border-radius: 10px; padding: 6px; cursor: pointer; }
 .logo-tile.active { border: 2px solid var(--accent); }
 .logo-tile-preview { width: 100%; aspect-ratio: 1 / 1; display: grid; place-items: center; overflow: hidden; }
 .logo-tile-name { text-align: center; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Preset palettes */
-.preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
 .preset-tile { display: block; width: 100%; background: transparent; color: inherit; border: 1px solid var(--border); border-radius: 10px; padding: 8px; cursor: pointer; text-align: left; }
-.preset-swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 6px; }
+.preset-swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 6px; }
+.preset-swatches .swatch { width: 16px; height: 16px; }
 .preset-name { text-align: center; }
 
+/* Scrollable areas */
+.scroll-area { max-height: 220px; overflow: auto; padding-right: 4px; }
+
+/* Top bar */
+.topbar { display: flex; justify-content: flex-end; margin-bottom: 8px; }

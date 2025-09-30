@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { LOGOS, LogoKey } from './logos/SampleLogos';
-import { ensureTextDarkest, generatePalette, hexToHsl, hslToHex, toHex, type HslColor } from './utils/colors';
+import { ensureTextDarkest, generatePalette, hexToHsl, toHex, type HslColor } from './utils/colors';
 import { exportSvgAsPng } from './utils/download';
 import { PRESETS, presetToPalette } from './utils/presets';
 
@@ -26,14 +26,13 @@ function ColorRow({ idx, label, color, onChange }: ColorRowProps) {
   };
   return (
     <div className="palette-row">
-      <input aria-label={`${label} color`} type="color" value={hex} onChange={handlePicker} style={{ width: 28, height: 28, border: 'none', background: 'transparent' }} />
+      <input aria-label={`${label} Farbe`} type="color" value={hex} onChange={handlePicker} style={{ width: 28, height: 28, border: 'none', background: 'transparent' }} />
       <div className="col">
         <div className="row" style={{ gap: 8 }}>
           <span className="label" style={{ minWidth: 48 }}>{label}</span>
           <input type="text" value={hex} onChange={handleHexInput} maxLength={7} />
         </div>
       </div>
-      <span className="label">HEX</span>
     </div>
   );
 }
@@ -47,7 +46,7 @@ function LogoChooser({ value, onChange, colors, text }: { value: LogoKey; onChan
         return (
           <button key={k} className={`logo-tile${active ? ' active' : ''}`} onClick={() => onChange(k as LogoKey)} title={v.name}>
             <div className="logo-tile-preview">
-              <Selected colors={colors} text={text} size={120} />
+              <Selected colors={colors} text={text} size={96} />
             </div>
             <div className="label logo-tile-name">{v.name}</div>
           </button>
@@ -64,7 +63,7 @@ function PresetSelector({ onPick }: { onPick: (colors: HslColor[]) => void }) {
         <button key={p.key} className="preset-tile" onClick={() => onPick(presetToPalette(p))} title={p.name}>
           <div className="preset-swatches">
             {p.colors.map((c, i) => (
-              <span key={i} className="swatch" style={{ background: c, width: 20, height: 20 }} />
+              <span key={i} className="swatch" style={{ background: c }} />
             ))}
           </div>
           <div className="label preset-name">{p.name}</div>
@@ -111,42 +110,44 @@ export default function App() {
   return (
     <div className="app">
       <aside className="sidebar">
-        <h1 className="title">Color Logo Maker</h1>
+        <h1 className="title">Farblogo-Generator</h1>
         <div className="section">
-          <div className="label" style={{ marginBottom: 8 }}>Select a logo</div>
-          <LogoChooser value={logoKey} onChange={setLogoKey} colors={logoColors} text={textColor} />
+          <div className="label" style={{ marginBottom: 8 }}>Logo auswählen</div>
+          <div className="scroll-area">
+            <LogoChooser value={logoKey} onChange={setLogoKey} colors={logoColors} text={textColor} />
+          </div>
         </div>
 
         <div className="section">
           <div className="row" style={{ justifyContent: 'space-between', marginBottom: 6 }}>
             <span className="label">Vorgefertigte Paletten</span>
           </div>
-          <PresetSelector onPick={setColors} />
+          <div className="scroll-area">
+            <PresetSelector onPick={setColors} />
+          </div>
         </div>
 
         <div className="section">
           <div className="row" style={{ justifyContent: 'space-between', marginBottom: 6 }}>
-            <span className="label">Palette (Space to shuffle)</span>
+            <span className="label">Palette (Leertaste für Zufall)</span>
             <div className="row" style={{ gap: 6 }}>
-              <button className="ghost" onClick={handleShuffle}>Shuffle</button>
-              <button className="ghost" onClick={() => { setColors(ensureTextDarkest(generatePalette())); }}>Reset</button>
+              <button className="ghost" onClick={handleShuffle}>Zufall</button>
+              <button className="ghost" onClick={() => { setColors(ensureTextDarkest(generatePalette())); }}>Zurücksetzen</button>
             </div>
           </div>
 
           {colors.slice(0, 4).map((c, i) => (
-            <ColorRow key={i} idx={i} label={`Color ${i + 1}`} color={c} onChange={onChangeColor} />
+            <ColorRow key={i} idx={i} label={`Farbe ${i + 1}`} color={c} onChange={onChangeColor} />
           ))}
           <hr style={{ border: 'none', borderTop: '1px solid var(--border)', margin: '12px 0' }} />
           <ColorRow idx={textIndex} label="Text" color={colors[textIndex]} onChange={onChangeColor} />
         </div>
-
-        <div className="section footer">
-          <button className="primary" onClick={() => svgRef.current && exportSvgAsPng(svgRef.current, { width: 1024, height: 1024, scale: 1, filename: 'color-logo.png', background: null })}>Download PNG</button>
-          <button onClick={handleShuffle}>Generate Palette</button>
-        </div>
       </aside>
 
       <main className="content">
+        <div className="topbar">
+          <button className="primary" onClick={() => svgRef.current && exportSvgAsPng(svgRef.current, { width: 1024, height: 1024, scale: 1, filename: 'color-logo.png', background: null })}>PNG herunterladen</button>
+        </div>
         <div className="preview-card">
           <div className="canvas-wrap" style={{ background: 'transparent' }}>
             <div style={{ display: 'grid', placeItems: 'center' }}>

@@ -15,7 +15,7 @@ export function LogoRings({ colors, text, size = 512 }: LogoProps) {
         <circle cx="255" cy="160" r="110" fill={c[3]} stroke={stroke} />
       </g>
       <text x="50%" y="498" textAnchor="middle" fontFamily="Inter, ui-sans-serif, system-ui" fontSize="42" fontWeight="700" fill={text}>
-        COLOR LOGO
+        LOGO
       </text>
     </svg>
   );
@@ -35,7 +35,7 @@ export function LogoGrid({ colors, text, size = 512 }: LogoProps) {
       {tile(pad, 512 / 2 + pad / 2, colors[2])}
       {tile(512 / 2 + pad / 2, 512 / 2 + pad / 2, colors[3])}
       <text x="50%" y="498" textAnchor="middle" fontFamily="Inter, ui-sans-serif, system-ui" fontSize="42" fontWeight="700" fill={text}>
-        COLOR LOGO
+        LOGO
       </text>
     </svg>
   );
@@ -49,17 +49,16 @@ export function LogoWaves({ colors, text, size = 512 }: LogoProps) {
       <path d="M0,340 C140,320 240,320 360,300 C430,290 480,270 512,260 L512,400 L0,400 Z" fill={colors[2]} />
       <path d="M0,400 C150,400 260,380 380,360 C440,350 490,330 512,320 L512,460 L0,460 Z" fill={colors[3]} />
       <text x="50%" y="498" textAnchor="middle" fontFamily="Inter, ui-sans-serif, system-ui" fontSize="42" fontWeight="700" fill={text}>
-        COLOR LOGO
+        LOGO
       </text>
     </svg>
   );
 }
 
 export const LOGOS = {
-  rings: { name: 'Overlapping Rings', component: LogoRings },
-  grid: { name: 'Rounded Grid', component: LogoGrid },
-  waves: { name: 'Layered Waves', component: LogoWaves },
+  rings: { name: 'Überlappende Ringe', component: LogoRings },
+  grid: { name: 'Abgerundetes Raster', component: LogoGrid },
+  waves: { name: 'Geschichtete Wellen', component: LogoWaves },
 } as const;
 
 export type LogoKey = keyof typeof LOGOS;
-
