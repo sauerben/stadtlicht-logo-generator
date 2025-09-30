@@ -13,26 +13,36 @@ import PresetSelector from "./components/PresetSelector";
 import SvgExportAnchor from "./components/SvgExportAnchor";
 import ThemeToggle from "./components/ThemeToggle";
 import DownloadButton from "./components/DownloadButton";
+import {
+  AppShell,
+  ScrollArea,
+  Title,
+  Group,
+  Container,
+  MantineProvider,
+  Button,
+  ColorScheme,
+  Burger,
+  Flex,
+} from "@mantine/core";
+import { useDisclosure, useLocalStorage } from "@mantine/hooks";
 
 export default function App() {
   const [logoKey, setLogoKey] = useState<LogoKey>("rings");
-  const [colors, setColors] = useState<HslColor[]>(() => generatePalette());
+  const [opened, { toggle }] = useDisclosure();
+
+  const [colors, setColors] = useState<HslColor[]>(() =>
+    ensureTextDarkest(generatePalette())
+  );
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const [colorScheme, setColorScheme] = useLocalStorage<ColorScheme>({
+    key: "color-scheme",
+    defaultValue: "dark",
+  });
 
   const textIndex = 4;
   const logoColors = useMemo(() => colors.slice(0, 4).map(toHex), [colors]);
   const textColor = useMemo(() => toHex(colors[textIndex]), [colors]);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.code === "Space") {
-        e.preventDefault();
-        handleShuffle();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
 
   const handleShuffle = () => {
     const next = ensureTextDarkest(generatePalette(Math.random() * 360));
@@ -42,7 +52,6 @@ export default function App() {
   const onChangeColor = (i: number, c: HslColor) => {
     const next = [...colors];
     next[i] = c;
-    // Keep text as the darkest color
     const darkestIdx = next.reduce(
       (d, x, idx, arr) => (x.l < arr[d].l ? idx : d),
       0
@@ -56,78 +65,34 @@ export default function App() {
   const SelectedLogo = LOGOS[logoKey].component;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      <div className="grid grid-cols-1 md:grid-cols-[340px_1fr] gap-3 p-4">
-        <aside className="flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <h1 className="text-xl font-bold">Stadtlicht Logo</h1>
-          </div>
-
-          <section className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900/40">
-            <div className="text-xs text-slate-600 dark:text-slate-400 mb-2">
-              Logo auswählen
-            </div>
-            <div className="max-h-56 overflow-auto pr-1">
-              <LogoChooser
-                value={logoKey}
-                onChange={setLogoKey}
-                colors={logoColors}
-                text={textColor}
-              />
-            </div>
-          </section>
-
-          <section className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900/40">
-            <div className="text-xs text-slate-600 dark:text-slate-400 mb-2">
-              Vorgefertigte Paletten
-            </div>
-            <div className="max-h-56 overflow-auto pr-1">
-              <PresetSelector onPick={setColors} />
-            </div>
-          </section>
-
-          <section className="rounded-xl border border-slate-200 bg-white p-3 space-y-2 dark:border-slate-800 dark:bg-slate-900/40">
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-slate-600 dark:text-slate-400">
-                Palette (Leertaste für Zufall)
-              </span>
-              <div className="flex gap-2">
-                <button
-                  className="px-2 py-1 rounded border border-slate-300 bg-white text-slate-900 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100"
-                  onClick={handleShuffle}
-                >
-                  Zufall
-                </button>
-              </div>
-            </div>
-            {colors.slice(0, 4).map((c, i) => (
-              <ColorRow
-                key={i}
-                idx={i}
-                label={`Farbe ${i + 1}`}
-                color={c}
-                onChange={onChangeColor}
-              />
-            ))}
-            <div className="my-2 border-t border-slate-200 dark:border-slate-800" />
-            <ColorRow
-              idx={textIndex}
-              label="Text"
-              color={colors[textIndex]}
-              onChange={onChangeColor}
+    <MantineProvider
+      forceColorScheme={colorScheme}
+      defaultColorScheme={colorScheme}
+    >
+      <AppShell
+        padding="md"
+        header={{ height: 60 }}
+        navbar={{
+          width: 400,
+          breakpoint: "sm",
+          collapsed: { mobile: !opened },
+        }}
+      >
+        <AppShell.Header>
+          <Flex
+            w="100%"
+            h="100%"
+            align="center"
+            justify="space-between"
+            p={"md"}
+          >
+            <Burger
+              opened={opened}
+              onClick={toggle}
+              hiddenFrom="sm"
+              size="sm"
             />
-          </section>
-
-          <div className="mt-auto" />
-          <section className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900/40">
-            <div className="flex justify-end">
-              <ThemeToggle />
-            </div>
-          </section>
-        </aside>
-
-        <main className="relative">
-          <div className="flex justify-end mb-2">
+            <Title order={3}>Farblogo-Generator</Title>
             <DownloadButton
               onExport={(scale) => {
                 if (!svgRef.current) return;
@@ -141,13 +106,76 @@ export default function App() {
                 });
               }}
             />
-          </div>
-          <div className="preview-root grid place-items-center rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/40">
+          </Flex>
+        </AppShell.Header>
+
+        <AppShell.Navbar p="md">
+          <ScrollArea style={{ height: "100%" }}>
+            <Title order={6} c="dimmed" mb={6}>
+              Logo
+            </Title>
+            <ScrollArea.Autosize mah={200}>
+              <LogoChooser
+                value={logoKey}
+                onChange={setLogoKey}
+                colors={logoColors}
+                text={textColor}
+              />
+            </ScrollArea.Autosize>
+
+            <Flex justify="space-between" align="center" mt="md">
+              <Title order={6} c="dimmed" mt="md" mb={6}>
+                Farben
+              </Title>
+              <Button size="xs" variant="default" onClick={handleShuffle}>
+                Zufall
+              </Button>
+            </Flex>
+            <ScrollArea.Autosize mah={220}>
+              <PresetSelector onPick={setColors} />
+            </ScrollArea.Autosize>
+
+            {colors.slice(0, 4).map((c, i) => (
+              <ColorRow
+                key={i}
+                idx={i}
+                label={`Farbe ${i + 1}`}
+                color={c}
+                onChange={onChangeColor}
+              />
+            ))}
+            <div style={{ height: 8 }} />
+            <ColorRow
+              idx={textIndex}
+              label="Text"
+              color={colors[textIndex]}
+              onChange={onChangeColor}
+            />
+
+            <Group mt={40}>
+              <ThemeToggle
+                value={colorScheme === "dark" ? "dark" : "light"}
+                onChange={(v) => setColorScheme(v)}
+              />
+            </Group>
+          </ScrollArea>
+        </AppShell.Navbar>
+
+        <AppShell.Main>
+          <Group
+            className="preview-root"
+            justify="center"
+            p="lg"
+            style={{
+              border: "1px solid var(--mantine-color-default-border)",
+              borderRadius: 12,
+            }}
+          >
             <SelectedLogo colors={logoColors} text={textColor} size={512} />
-          </div>
+          </Group>
           <SvgExportAnchor onReady={(node) => (svgRef.current = node)} />
-        </main>
-      </div>
-    </div>
+        </AppShell.Main>
+      </AppShell>
+    </MantineProvider>
   );
 }

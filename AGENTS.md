@@ -9,6 +9,7 @@
  - `tsconfig.json`: TypeScript configuration.
 
 ## Build, Test, and Development Commands
+- `npm install`: install deps (Mantine, etc.).
 - `npm run dev`: start Vite dev server with HMR.
 - `npm run build`: production build to `dist/`.
 - `npm run preview`: serve the built app locally.
@@ -36,5 +37,6 @@
 
 ## Architecture Overview
 - Palette = 4 logo colors + 1 text color; text is the darkest by rule.
+- UI uses Mantine (AppShell, SimpleGrid, ScrollArea, ColorInput, Menu) for layout and controls.
 - Logos are pure React SVG components receiving `colors` and `text` props; transparent background.
 - PNG export serializes the SVG, renders to `<canvas>`, then downloads a transparent PNG client-side.

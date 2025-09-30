@@ -1,6 +1,6 @@
 ## Color Logo Maker (TypeScript)
 
-Client-only React + TypeScript app to pick from sample SVG logos, generate/adjust harmonious color palettes (4 logo colors + 1 text color), and download a transparent PNG. UI styled with Tailwind (CDN).
+Client-only React + TypeScript app to pick from sample SVG logos, generate/adjust harmonious color palettes (4 logo colors + 1 text color), and download a transparent PNG. UI built with Mantine.
 
 ### Quick start
 
