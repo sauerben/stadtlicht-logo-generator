@@ -26,11 +26,10 @@ export default function ColorRow({ idx, label, color, onChange }: Props) {
       <input aria-label={`${label} Farbe`} type="color" value={hex} onChange={handlePicker} className="w-7 h-7 p-0 border-0 bg-transparent" />
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
-          <span className="text-xs text-slate-400 min-w-[48px]">{label}</span>
-          <input type="text" value={hex} onChange={handleHexInput} maxLength={7} className="w-28 text-xs font-mono px-2 py-1 rounded border border-slate-700 bg-slate-900/60 text-slate-100" />
+          <span className="text-xs text-slate-600 dark:text-slate-400 min-w-[72px]">{label}</span>
+          <input type="text" value={hex} onChange={handleHexInput} maxLength={7} className="w-28 text-xs font-mono px-2 py-1 rounded border border-slate-300 bg-white text-slate-900 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100" />
         </div>
       </div>
     </div>
   );
 }
-

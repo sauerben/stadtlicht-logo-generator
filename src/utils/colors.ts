@@ -1,6 +1,8 @@
 export type HslColor = { h: number; s: number; l: number };
 
-export function clamp(v: number, min = 0, max = 1) { return Math.min(max, Math.max(min, v)); }
+export function clamp(v: number, min = 0, max = 1) {
+  return Math.min(max, Math.max(min, v));
+}
 
 export function hslToHex(h: number, s: number, l: number): string {
   h = ((h % 360) + 360) % 360;
@@ -9,7 +11,9 @@ export function hslToHex(h: number, s: number, l: number): string {
   const c = (1 - Math.abs(2 * l - 1)) * s;
   const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
   const m = l - c / 2;
-  let r = 0, g = 0, b = 0;
+  let r = 0,
+    g = 0,
+    b = 0;
   if (h < 60) [r, g, b] = [c, x, 0];
   else if (h < 120) [r, g, b] = [x, c, 0];
   else if (h < 180) [r, g, b] = [0, c, x];
@@ -17,23 +21,34 @@ export function hslToHex(h: number, s: number, l: number): string {
   else if (h < 300) [r, g, b] = [x, 0, c];
   else [r, g, b] = [c, 0, x];
   const to255 = (n: number) => Math.round(255 * (n + m));
-  const toHex = (n: number) => n.toString(16).padStart(2, '0');
-  return `#${toHex(to255(r))}${toHex(to255(g))}${toHex(to255(b))}`.toUpperCase();
+  const toHex = (n: number) => n.toString(16).padStart(2, "0");
+  return `#${toHex(to255(r))}${toHex(to255(g))}${toHex(
+    to255(b)
+  )}`.toUpperCase();
 }
 
 export function hexToHsl(hex: string): HslColor {
-  const m = hex.replace('#', '').match(/.{1,2}/g);
+  const m = hex.replace("#", "").match(/.{1,2}/g);
   if (!m) return { h: 0, s: 0, l: 0 };
   const [r, g, b] = m.map((x) => parseInt(x, 16) / 255);
-  const max = Math.max(r, g, b), min = Math.min(r, g, b);
-  let h = 0, s = 0, l = (max + min) / 2;
+  const max = Math.max(r, g, b),
+    min = Math.min(r, g, b);
+  let h = 0,
+    s = 0,
+    l = (max + min) / 2;
   const d = max - min;
   if (d !== 0) {
     s = d / (1 - Math.abs(2 * l - 1));
     switch (max) {
-      case r: h = ((g - b) / d) % 6; break;
-      case g: h = (b - r) / d + 2; break;
-      case b: h = (r - g) / d + 4; break;
+      case r:
+        h = ((g - b) / d) % 6;
+        break;
+      case g:
+        h = (b - r) / d + 2;
+        break;
+      case b:
+        h = (r - g) / d + 4;
+        break;
     }
     h = Math.round(h * 60);
   }
@@ -43,7 +58,9 @@ export function hexToHsl(hex: string): HslColor {
 export const toHex = (c: HslColor) => hslToHex(c.h, c.s, c.l);
 
 const GR = 0.6180339887; // golden ratio conjugate
-function nextHue(h: number) { return (h + GR * 360) % 360; }
+function nextHue(h: number) {
+  return (h + GR * 360) % 360;
+}
 
 export function generatePalette(seedHue = Math.random() * 360): HslColor[] {
   let h = seedHue;
@@ -69,5 +86,6 @@ export function ensureTextDarkest(colors: HslColor[]): HslColor[] {
   return [...logo, darkest];
 }
 
-export function isDark(c: HslColor) { return c.l < 45; }
-
+export function isDark(c: HslColor) {
+  return c.l < 45;
+}
